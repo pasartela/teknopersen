@@ -8,7 +8,7 @@ ul{margin:0;padding:0;list-style:none}p{margin:0}a{color:inherit}button{font:inh
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 h1,h2,h3{margin:0;text-wrap:balance}
 h1,h2{width:fit-content;color:var(--acc);font-weight:600;line-height:1.12;letter-spacing:-.02em}
-h1{max-width:17ch;font-size:clamp(40px,6.4vw,76px);line-height:1.05;letter-spacing:-.035em}h2{font-size:clamp(28px,3.4vw,38px)}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.03em}h2{font-size:clamp(28px,3.4vw,38px)}
 .baca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Kuning di atas putih tidak terbaca, jadi di tema terang judul hitam dengan stabilo kuning. */
 [data-theme=light] :is(h1,h2){color:var(--fg);text-decoration:underline var(--acc) .28em;text-underline-offset:-.1em;text-decoration-skip-ink:none}
@@ -21,14 +21,14 @@ nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radi
 .tema{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--s2)}
 .tema svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6}.tema .isi{fill:currentColor}
 
-.merek{display:inline-flex;flex-direction:column;align-items:center;gap:8px;font-size:24px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.merek{display:inline-flex;flex-direction:column;align-items:center;gap:4px;font-size:19px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
 #wa{margin-left:auto}header .btn{min-height:48px;padding:0 20px;gap:10px}
-.simbol{display:flex;justify-content:center;gap:4px;margin-top:6px}
+.simbol{display:flex;justify-content:center}
 .simbol li>*{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
-.simbol svg{width:24px;height:24px;fill:currentColor}.simbol span{color:var(--soft)}
+.simbol svg{width:21px;height:21px;fill:currentColor}.simbol span{color:var(--soft)}
 .simbol a:hover{background:var(--acc);color:#000}
-.depan{margin-top:24px;text-align:center}.depan h1{margin:28px auto 0}
-.intro{max-width:34ch;margin:18px auto 0;color:var(--soft);font-size:clamp(20px,2.4vw,27px);line-height:1.35}
+.depan{margin-top:0;text-align:center}.depan h1{margin:10px auto 0}
+.intro{margin:8px auto 0;color:var(--soft);font-size:18px;line-height:1.4;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--s2);text-decoration:none}
 .btn:hover{background:var(--s3)}
 .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
@@ -42,7 +42,7 @@ span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px v
 .sosmed a:hover span{text-decoration:underline;text-underline-offset:4px}
 .sosmed .kosong{color:var(--mut)}
 
-#katalog{margin-top:36px}
+#katalog{margin-top:24px}
 /* Tab menyatu dengan panel di bawahnya, seperti tab browser. */
 .tab{display:flex;justify-content:safe center;padding:0 24px;overflow-x:auto;scrollbar-width:none}
 .tab button{position:relative;display:flex;flex:none;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 18px;border:0;border-radius:14px 14px 0 0;background:none;color:var(--soft);font-size:14px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
@@ -81,9 +81,9 @@ footer b{font-size:20px;font-weight:500}footer .sosmed{justify-content:center;ma
 .hak{margin-top:8px;font-size:16px}
 
 @media(max-width:760px){
-  section,footer{margin-top:80px}#katalog{margin-top:28px}
+  section,footer{margin-top:80px}#katalog{margin-top:20px}
   nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}header{gap:8px}header .btn{min-height:44px;padding:0 16px;font-size:16px}.tema{width:44px;height:44px}
-  .depan{margin-top:20px}.depan h1{margin-top:20px}
+  .depan{margin-top:14px}.intro{font-size:17px}
   .tab{margin:0 -8px;padding:0 14px}.tab button{gap:7px;padding:0 12px 0 10px;font-size:13px}.tab img{width:20px;height:20px}
   .panjang{display:none}.pendek{display:inline}
   .panel{margin:0 -8px;padding:20px 16px 28px;border-radius:14px}
