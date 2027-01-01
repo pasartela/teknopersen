@@ -16,8 +16,6 @@ h1{font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.03em}h2{font-
 section{margin-top:104px;scroll-margin-top:32px}
 
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-nav{display:flex;margin-left:-14px}
-nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:var(--soft);text-decoration:none}
 .tema{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--s2)}
 .tema svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6}.tema .isi{fill:currentColor}
 
@@ -58,7 +56,7 @@ span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px v
 .saring{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:36px}
 .saring button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--pil);color:var(--fg)}
 .saring [aria-pressed=true]{background:var(--fg);color:var(--bg)}
-@media(hover:hover){:is(nav a,.tema,.saring button):hover{background:var(--acc);color:#000!important}}
+@media(hover:hover){:is(.tema,.saring button):hover{background:var(--acc);color:#000}}
 .daftar{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px}
 .daftar li{display:flex;gap:20px}
 .daftar img{flex:none;width:80px;height:80px;border-radius:12px;object-fit:contain}.daftar img.bulat,.recheck div>img{border-radius:50%}
@@ -106,11 +104,10 @@ footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align
 footer b{font-size:20px;font-weight:500}footer .sosmed{justify-content:center;margin:0}
 .hak{margin-top:8px;font-size:16px}
 
-nav a{color:var(--acc);font-weight:600}[data-theme=light] nav a{color:var(--fg)}[data-theme=light] nav a span{background:linear-gradient(#0000 62%,var(--acc) 62%)}
 @media(max-width:1000px){.daftar.kartu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
   section,footer{margin-top:80px}#katalog{margin-top:20px}
-  nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}header{gap:8px}header .btn{justify-content:center;width:44px;min-height:44px;padding:0}header .btn span{display:none}.tema{width:44px;height:44px}
+  header{gap:8px}header .btn{min-height:44px;padding:0 18px;font-size:16px}#wa .btn{justify-content:center;width:44px;padding:0}#wa .btn span{display:none}.tema{width:44px;height:44px}
   .depan{margin-top:14px}.intro{font-size:17px}
   .tab{margin:0 -8px;padding:0 14px}.tab button{gap:7px;padding:0 12px 0 10px;font-size:13px}.tab img{width:20px;height:20px}
   .panjang{display:none}.pendek{display:inline}
