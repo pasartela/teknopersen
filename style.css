@@ -1,0 +1,85 @@
+@font-face{font-family:Outfit;font-weight:100 900;font-display:swap;src:url(outfit.woff2) format("woff2")}
+:root{color-scheme:dark;--acc:#ffe600;--bg:#000;--fg:#fff;--soft:#c8c8c8;--mut:#949494;--s1:#141414;--s2:#212121;--s3:#303030;--edge:#6a6a6a;--glow:#a8900088;--glow2:#8a432a88;--ok:#5fe08a}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#141414;--soft:#44443f;--mut:#666660;--s1:#f1f1ee;--s2:#e9e9e5;--s3:#dadad4;--edge:#85857e;--glow:#ffe60077;--glow2:#ffb84d33;--ok:#11703a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;padding:24px max(20px,calc((100vw - 1120px)/2)) 48px;color:var(--fg);font:400 17px/1.5 Outfit,"Segoe UI",sans-serif;background:radial-gradient(620px 340px at 92% -30px,var(--glow),#0000 72%),radial-gradient(460px 230px at 64% -50px,var(--glow2),#0000 72%) no-repeat var(--bg)}
+ul{margin:0;padding:0;list-style:none}p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{display:block}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{width:fit-content;color:var(--acc);font-weight:600;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}
+.baca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Kuning di atas putih tidak terbaca, jadi di tema terang judul hitam dengan stabilo kuning. */
+[data-theme=light] :is(h1,h2,.tab [aria-pressed=true]){color:var(--fg);text-decoration:underline var(--acc) .28em;text-underline-offset:-.1em;text-decoration-skip-ink:none}
+.redup{color:var(--mut)}
+section{margin-top:104px;scroll-margin-top:32px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{display:flex;margin-left:-14px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:var(--soft);text-decoration:none}
+.tema{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--s2)}
+.tema svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6}.tema .isi{fill:currentColor}
+
+.depan{display:flex;align-items:center;justify-content:space-between;gap:48px;margin-top:56px}
+.intro{max-width:36ch;margin:14px 0 26px;color:var(--soft);font-size:20px;line-height:1.4}
+.nama{display:flex;align-items:center;gap:14px}.nama img{display:none}
+.kucing{flex:none;width:200px;height:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--s2);text-decoration:none}
+.btn:hover{background:var(--s3)}
+.btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+.btn.kuning{background:var(--acc);color:#000}.btn.kuning:hover{background:#fff27a}
+.btn.terang{background:var(--fg);color:var(--bg)}.btn.terang:hover{background:var(--soft)}
+span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px var(--edge)}
+.sosmed{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}
+.sosmed li>*{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none}
+.sosmed svg{width:24px;height:24px;fill:currentColor}
+.sosmed span{line-height:1.25}.sosmed small{display:block;color:var(--mut);font-size:15px}
+.sosmed a:hover span{text-decoration:underline;text-underline-offset:4px}
+.sosmed .kosong{color:var(--mut)}
+
+#katalog{margin-top:80px}
+.tab{display:flex;flex-wrap:wrap;gap:4px 36px}
+.tab button{min-height:48px;padding:0;border:0;background:none;color:var(--mut);font-size:clamp(18px,3.4vw,38px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
+.tab button:hover{color:var(--fg)}.tab [aria-pressed=true]{color:var(--acc)}
+.saring{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 40px}
+.saring button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--s1);color:var(--soft)}
+.saring [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+@media(hover:hover){:is(nav a,.tema,.saring button):hover{background:var(--acc);color:#000}}
+.daftar{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px}
+.daftar li{display:flex;gap:20px}
+.daftar img{flex:none;width:80px;height:80px;border-radius:12px;object-fit:contain}.daftar img.bulat,.recheck div>img{border-radius:50%}
+h3{margin-bottom:4px;font-size:22px;font-weight:500;line-height:1.25}
+.daftar .redup{font-size:16px}.harga{font-size:19px}
+.daftar a,.nanti{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 20px;border-radius:99px;text-decoration:none}
+.daftar a{background:var(--s2)}.daftar a:hover{background:var(--s3)}
+.nanti{color:var(--mut);font-size:16px;box-shadow:inset 0 0 0 1px var(--edge)}
+.afiliasi{margin-top:40px;font-size:16px}
+
+.recheck{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.recheck h2{margin:20px 0 16px}.recheck p+p{margin-top:8px}
+.tombol{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--s3)}
+figcaption{margin-top:12px;color:var(--mut);font-size:15px}
+:root:not([data-theme=light]) .siang,[data-theme=light] .gelap{display:none}
+
+.ceklis{display:grid;grid-template-columns:5fr 7fr;gap:28px 56px;align-items:start}
+.ceklis h2{margin-bottom:16px}.hitung{margin-top:20px;font-size:20px}
+.ceklis label{display:flex;gap:16px;padding:12px 0;cursor:pointer}.ceklis li:first-child label{padding-top:4px}
+.ceklis input{flex:none;width:26px;height:26px;margin:2px 0 0;accent-color:var(--ok)}
+.ceklis label span{color:var(--soft)}.ceklis b{display:block;color:var(--fg);font-size:20px;font-weight:500}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:104px}
+footer b{font-size:20px;font-weight:500}footer .sosmed{margin:0 0 0 auto}
+
+@media(max-width:760px){
+  section,footer{margin-top:80px}#katalog{margin-top:56px}
+  nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}
+  .depan{display:block;margin-top:32px}.kucing{display:none}.nama img{display:block}
+  .intro{font-size:18px}.tab{gap:0 16px}
+  .daftar,.recheck,.ceklis{grid-template-columns:minmax(0,1fr)}
+  .daftar{gap:36px}.daftar li{gap:16px}.daftar img{width:60px;height:60px}
+  .recheck{gap:36px}footer .sosmed{width:100%;margin:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:360px){header{gap:4px}nav a{padding:0 5px;font-size:14px;white-space:nowrap}nav{margin-left:-5px}.tema{width:44px;height:44px}.tab button{font-size:15px}.tab{gap:0 10px}span.btn{padding:0 16px;font-size:16px}}
