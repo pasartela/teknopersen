@@ -46,13 +46,14 @@ function bukaTab(k, s = "Semua") {
   $(".saring").innerHTML = ["Semua", ...k.sub.map((x) => x.nama)].map((n) => tombol(n, sub)).join("");
   tampil();
 }
-$(".tab").onclick = (e) => { const k = kategori.find((x) => x.nama === e.target.dataset.n); if (k) bukaTab(k); };
+$(".tab").onclick = (e) => { const k = kategori.find((x) => x.nama === e.target.closest("button")?.dataset.n); if (k) bukaTab(k); };
 $(".saring").onclick = (e) => { if (e.target.dataset.n) { sub = e.target.dataset.n; tandai(".saring", sub); tampil(); } };
 
 function pasang(data) {
   kategori = data.kategori;
   const k = kategori.find((x) => tab && x.nama === tab.nama) || kategori[0];
-  $(".tab").innerHTML = kategori.map((x) => tombol(x.nama, k.nama)).join("");
+  $(".tab").innerHTML = kategori.map((x) => `<button data-n="${aman(x.nama)}" aria-pressed="${x === k}" aria-label="${aman(x.nama)}">
+    <img src="${aman(x.gambar)}" alt=""><span class="panjang">${aman(x.nama)}</span><span class="pendek">${aman(x.pendek || x.nama)}</span></button>`).join("");
   bukaTab(k, sub);
   tampilKontak(data.kontak);
 }

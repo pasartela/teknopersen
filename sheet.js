@@ -6,7 +6,7 @@ const IKON = {
   mouse: "gambar/mouse.webp", aplikasi: "gambar/aplikasi.webp", website: "gambar/website.webp", recheck: "gambar/recheck.png",
 };
 const JENIS_TAB = {
-  gadget: { nama: "Rekomendasi gadget", gambar: IKON.tws, tombol: "Beli di Shopee", shopee: true },
+  gadget: { nama: "Rekomendasi gadget", pendek: "Gadget", gambar: IKON.tws, tombol: "Beli di Shopee", shopee: true },
   aplikasi: { nama: "Aplikasi", gambar: IKON.aplikasi, tombol: "Unduh aplikasi" },
   website: { nama: "Website", gambar: IKON.website, tombol: "Buka website" },
 };

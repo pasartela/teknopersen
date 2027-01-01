@@ -1,5 +1,5 @@
 @font-face{font-family:Outfit;font-weight:100 900;font-display:swap;src:url(outfit.woff2) format("woff2")}
-:root{color-scheme:dark;--acc:#ffe600;--bg:#000;--fg:#fff;--soft:#c8c8c8;--mut:#949494;--s1:#141414;--s2:#212121;--s3:#303030;--edge:#6a6a6a;--glow:#a8900088;--glow2:#8a432a88;--ok:#5fe08a}
+:root{color-scheme:dark;--acc:#ffe600;--bg:#1c1c1b;--fg:#fff;--soft:#d2d2cf;--mut:#a8a8a4;--s1:#292927;--s2:#383836;--s3:#484845;--edge:#7e7e79;--glow:#a8900066;--glow2:#8a432a55;--ok:#5fe08a}
 :root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#141414;--soft:#44443f;--mut:#666660;--s1:#f1f1ee;--s2:#e9e9e5;--s3:#dadad4;--edge:#85857e;--glow:#ffe60077;--glow2:#ffb84d33;--ok:#11703a}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -8,10 +8,10 @@ ul{margin:0;padding:0;list-style:none}p{margin:0}a{color:inherit}button{font:inh
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 h1,h2,h3{margin:0;text-wrap:balance}
 h1,h2{width:fit-content;color:var(--acc);font-weight:600;line-height:1.12;letter-spacing:-.02em}
-h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}
+h1{max-width:17ch;font-size:clamp(40px,6.4vw,76px);line-height:1.05;letter-spacing:-.035em}h2{font-size:clamp(28px,3.4vw,38px)}
 .baca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Kuning di atas putih tidak terbaca, jadi di tema terang judul hitam dengan stabilo kuning. */
-[data-theme=light] :is(h1,h2,.tab [aria-pressed=true]){color:var(--fg);text-decoration:underline var(--acc) .28em;text-underline-offset:-.1em;text-decoration-skip-ink:none}
+[data-theme=light] :is(h1,h2){color:var(--fg);text-decoration:underline var(--acc) .28em;text-underline-offset:-.1em;text-decoration-skip-ink:none}
 .redup{color:var(--mut)}
 section{margin-top:104px;scroll-margin-top:32px}
 
@@ -21,10 +21,10 @@ nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radi
 .tema{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--s2)}
 .tema svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6}.tema .isi{fill:currentColor}
 
-.depan{display:flex;align-items:center;justify-content:space-between;gap:48px;margin-top:56px}
-.intro{max-width:36ch;margin:14px 0 26px;color:var(--soft);font-size:20px;line-height:1.4}
-.nama{display:flex;align-items:center;gap:14px}.nama img{display:none}
-.kucing{flex:none;width:200px;height:auto}
+.merek{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px;font-weight:500;text-decoration:none}
+header nav{margin-left:auto}
+.depan{margin-top:64px}
+.intro{max-width:34ch;margin:20px 0 28px;color:var(--soft);font-size:clamp(20px,2.4vw,27px);line-height:1.35}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--s2);text-decoration:none}
 .btn:hover{background:var(--s3)}
 .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
@@ -39,11 +39,20 @@ span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px v
 .sosmed .kosong{color:var(--mut)}
 
 #katalog{margin-top:80px}
-.tab{display:flex;flex-wrap:wrap;gap:4px 36px}
-.tab button{min-height:48px;padding:0;border:0;background:none;color:var(--mut);font-size:clamp(18px,3.4vw,38px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
-.tab button:hover{color:var(--fg)}.tab [aria-pressed=true]{color:var(--acc)}
-.saring{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 40px}
-.saring button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--s1);color:var(--soft)}
+/* Tab menyatu dengan panel di bawahnya, seperti tab browser. */
+.tab{display:flex;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+.tab button{position:relative;display:flex;flex:none;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 18px;border:0;border-radius:14px 14px 0 0;background:none;color:var(--soft);font-size:17px}
+.tab img{width:24px;height:24px;object-fit:contain}.pendek{display:none}
+.tab [aria-pressed=true]{background:var(--s1);color:var(--fg);font-weight:500}
+.tab [aria-pressed=true]::before,.tab [aria-pressed=true]::after{content:"";position:absolute;bottom:0;width:14px;height:14px}
+.tab [aria-pressed=true]::before{right:100%;background:radial-gradient(circle at 0 0,#0000 13.5px,var(--s1) 14px)}
+.tab [aria-pressed=true]::after{left:100%;background:radial-gradient(circle at 100% 0,#0000 13.5px,var(--s1) 14px)}
+.tab [aria-pressed=false]+[aria-pressed=false]::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:1px;background:var(--s3)}
+.tab :focus-visible{outline-offset:-4px}
+@media(hover:hover){.tab [aria-pressed=false]:hover span{color:var(--fg);text-decoration:underline;text-underline-offset:5px}}
+.panel{padding:28px 32px 36px;border-radius:20px;background:var(--s1)}
+.saring{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:36px}
+.saring button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--s2);color:var(--soft)}
 .saring [aria-pressed=true]{background:var(--fg);color:var(--bg)}
 @media(hover:hover){:is(nav a,.tema,.saring button):hover{background:var(--acc);color:#000}}
 .daftar{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px}
@@ -74,12 +83,13 @@ footer b{font-size:20px;font-weight:500}footer .sosmed{margin:0 0 0 auto}
 
 @media(max-width:760px){
   section,footer{margin-top:80px}#katalog{margin-top:56px}
-  nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}
-  .depan{display:block;margin-top:32px}.kucing{display:none}.nama img{display:block}
-  .intro{font-size:18px}.tab{gap:0 16px}
+  header nav{display:none}.depan{margin-top:32px}
+  .tab{margin:0 -8px;padding:0 16px}.tab button{gap:8px;padding:0 14px 0 10px;font-size:16px}
+  .panjang{display:none}.pendek{display:inline}
+  .panel{margin:0 -8px;padding:20px 16px 28px}
   .daftar,.recheck,.ceklis{grid-template-columns:minmax(0,1fr)}
   .daftar{gap:36px}.daftar li{gap:16px}.daftar img{width:60px;height:60px}
   .recheck{gap:36px}footer .sosmed{width:100%;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:360px){header{gap:4px}nav a{padding:0 5px;font-size:14px;white-space:nowrap}nav{margin-left:-5px}.tema{width:44px;height:44px}.tab button{font-size:15px}.tab{gap:0 10px}span.btn{padding:0 16px;font-size:16px}}
+@media(max-width:360px){.tab button{gap:5px;padding:0 8px 0 5px;font-size:14px}.tab img{width:18px;height:18px}}

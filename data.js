@@ -17,7 +17,7 @@ const KONTAK = {
 // Gadget: tempel link affiliate Shopee di "link". harga boleh kosong.
 // gambar bisa diganti foto sendiri, misalnya "gambar/foto-t480.webp".
 const KATEGORI = [
-  { id: "gadget", nama: "Rekomendasi gadget", gambar: "gambar/tws.webp", tombol: "Beli di Shopee", shopee: true, sub: [
+  { id: "gadget", nama: "Rekomendasi gadget", pendek: "Gadget", gambar: "gambar/tws.webp", tombol: "Beli di Shopee", shopee: true, sub: [
     { nama: "Laptop", isi: [
       { nama: "Lenovo ThinkPad T480", gambar: "gambar/laptop.webp", harga: "", link: "",
         alasan: "RAM dan SSD bisa diganti sendiri, jadi enak dipakai lama.",
