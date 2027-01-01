@@ -59,15 +59,6 @@ function pasang(data) {
 }
 muatData(pasang);
 
-// Ceklis
-$("#ceklis ul").innerHTML = CEKLIS.map(([a, b]) => `<li><label><input type="checkbox"><span><b>${a}</b>${b}</span></label></li>`).join("");
-const hitung = () => {
-  const n = document.querySelectorAll("#ceklis input:checked").length;
-  $(".hitung").textContent = n === CEKLIS.length ? "Semua sudah dicek." : `${n} dari ${CEKLIS.length} sudah dicek`;
-};
-$("#ceklis ul").onchange = hitung;
-hitung();
-
 // Tema
 $("#tema").onclick = () => {
   const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";

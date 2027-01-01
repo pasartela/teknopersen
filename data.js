@@ -82,13 +82,3 @@ const KATEGORI = [
     ] },
   ] },
 ];
-
-// Ceklis sebelum membeli laptop bekas.
-const CEKLIS = [
-  ["Keyboard", "Tekan semua tombol satu per satu."],
-  ["Layar", "Lihat warna polos untuk mencari titik mati dan garis."],
-  ["Speaker, mic, dan kamera", "Putar suara kiri dan kanan, lalu coba rekam."],
-  ["Baterai", "Bandingkan kapasitas sekarang dengan kapasitas awalnya."],
-  ["SSD", "Lihat kesehatan dan suhunya."],
-  ["Akun dan BIOS", "Pastikan akun pemilik lama sudah keluar dan BIOS tidak memakai kata sandi."],
-];

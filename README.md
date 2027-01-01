@@ -8,7 +8,7 @@ Situs: https://pasartela.github.io/teknopersen/
 
 Isi katalog dan kontak diambil dari Google Sheets. Ubah spreadsheet-nya, lalu tunggu sekitar 5 menit. Tidak perlu mengubah kode.
 
-- `data.js`: link spreadsheet, data cadangan kalau spreadsheet tidak bisa dibuka, dan isi ceklis.
+- `data.js`: link spreadsheet, dan data cadangan kalau spreadsheet tidak bisa dibuka.
 - `sheet.js`: membaca spreadsheet.
 - `app.js`, `index.html`, `style.css`: tampilan.
 
