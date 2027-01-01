@@ -1,4 +1,5 @@
 // Membaca katalog dan kontak dari Google Sheets. Kolomnya: tampil, tab, sub, nama, harga, link, alasan, catatan, foto.
+// Khusus gadget, boleh kosong: tier, kondisi, label, spek (dipisah koma atau baris baru).
 
 // Kata yang bisa ditulis di kolom foto.
 const IKON = {
@@ -82,6 +83,8 @@ function susun(teks) {
     let s = k.sub.find((x) => x.nama.toLowerCase() === namaSub.toLowerCase());
     if (!s) k.sub.push(s = { nama: namaSub, isi: [] });
     s.isi.push({ nama, harga: rapikanHarga(ambil("harga")), link: rapikanLink(ambil("link")),
+      tier: ambil("tier").replace(/^tier\s*/i, "").toUpperCase(), kondisi: ambil("kondisi"), label: ambil("label"),
+      spek: ambil("spek").split(/\n|;|,\s+/).map((x) => x.trim()).filter(Boolean),
       alasan: ambil("alasan"), catatan: ambil("catatan"), gambar: rapikanFoto(ambil("foto"), namaSub, k.gambar) });
   }
   if (!kategori.length) throw new Error("Spreadsheet kosong");

@@ -31,18 +31,48 @@ const tombol = (nama, aktif) => `<button data-n="${aman(nama)}" aria-pressed="${
 function tandai(wadah, aktif) {
   document.querySelectorAll(`${wadah} button`).forEach((b) => b.setAttribute("aria-pressed", b.dataset.n === aktif));
 }
+let tampilan = [];
+const tautan = (g, kelas = "") => g.link
+  ? `<a class="${kelas}" href="${aman(g.link)}" target="_blank" rel="noopener${tab.shopee ? " sponsored" : ""}" aria-label="${aman(`${tab.tombol}: ${g.nama}`)}">${aman(tab.tombol)}</a>`
+  : `<span class="nanti">Link menyusul</span>`;
+const daftarSpek = (g) => g.spek?.length ? `<ul class="spek">${g.spek.map((s) => `<li>${aman(s)}</li>`).join("")}</ul>` : "";
+
+const baris = (g) => `<li>
+    <img src="${aman(g.gambar)}" alt="" referrerpolicy="no-referrer"${g.gambar === IKON.recheck ? ' class="bulat"' : ""}>
+    <div><h3>${aman(g.nama)}</h3><p>${aman(g.alasan)}</p>${g.catatan ? `<p class="redup">${aman(g.catatan)}</p>` : ""}${tautan(g)}</div></li>`;
+
+const kartu = (g, i) => `<li>
+    <div class="foto"><img src="${aman(g.gambar)}" alt="" loading="lazy" referrerpolicy="no-referrer"${Object.values(IKON).includes(g.gambar) ? ' class="ikon"' : ""}>
+      ${g.tier ? `<span class="cap tier t-${aman(g.tier[0])}">Tier ${aman(g.tier)}</span>` : ""}
+      ${g.kondisi ? `<span class="cap kondisi${/^baru$/i.test(g.kondisi) ? " baru" : ""}">${aman(g.kondisi)}</span>` : ""}
+      ${g.label ? `<span class="cap label">${aman(g.label)}</span>` : ""}</div>
+    <div class="isi"><h3>${aman(g.nama)}</h3>
+      ${daftarSpek(g) || `<p class="redup">${aman(g.alasan)}</p>`}
+      <div class="bawah">${g.harga ? `<p class="harga">${aman(g.harga)}</p>` : ""}
+      <div class="aksi"><button data-i="${i}" aria-label="Detail ${aman(g.nama)}">Detail</button>${tautan(g, "beli")}</div></div></div></li>`;
+
+// Jendela detail
+const jendela = $("#detail");
+$(".daftar").onclick = (e) => {
+  const g = tampilan[e.target.dataset.i];
+  if (!g) return;
+  jendela.innerHTML = `<form method="dialog"><button aria-label="Tutup">&times;</button></form>
+    <h2>${aman(g.nama)}</h2>${g.harga ? `<p class="harga">${aman(g.harga)}</p>` : ""}${daftarSpek(g)}
+    ${g.alasan ? `<p>${aman(g.alasan)}</p>` : ""}${g.catatan ? `<p class="redup">${aman(g.catatan)}</p>` : ""}
+    <div class="aksi">${tautan(g, "beli")}</div>`;
+  jendela.showModal();
+};
+jendela.onclick = (e) => { if (e.target === jendela) jendela.close(); };
+
 function tampil() {
   // Aplikasi yang sama di dua sub cukup muncul sekali di "Semua".
   const isi = tab.sub.filter((s) => sub === "Semua" || s.nama === sub).flatMap((s) => s.isi)
     .filter((g, i, semua) => sub !== "Semua" || semua.findIndex((x) => x.nama === g.nama) === i);
-  $(".daftar").innerHTML = isi.map((g) => `<li>
-    <img src="${aman(g.gambar)}" alt="" referrerpolicy="no-referrer"${g.gambar === IKON.recheck ? ' class="bulat"' : ""}>
-    <div><h3>${aman(g.nama)}</h3>${g.harga ? `<p class="harga">${aman(g.harga)}</p>` : ""}
-    <p>${aman(g.alasan)}</p>${g.catatan ? `<p class="redup">${aman(g.catatan)}</p>` : ""}
-    ${g.link ? `<a href="${aman(g.link)}" target="_blank" rel="noopener${tab.shopee ? " sponsored" : ""}" aria-label="${aman(`${tab.tombol}: ${g.nama}`)}">${aman(tab.tombol)}</a>`
-      : `<span class="nanti">Link menyusul</span>`}</div></li>`).join("");
+  tampilan = isi;
+  $(".daftar").classList.toggle("kartu", !!tab.shopee);
+  $(".daftar").innerHTML = isi.map(tab.shopee ? kartu : baris).join("");
   // Foto yang gagal dimuat diganti ikon.
-  document.querySelectorAll(".daftar img").forEach((i) => (i.onerror = () => { i.onerror = null; i.src = tab.gambar; }));
+  document.querySelectorAll(".daftar img").forEach((i) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = tab.gambar; }));
   $(".afiliasi").hidden = !tab.shopee;
 }
 function bukaTab(k, s = "Semua") {
