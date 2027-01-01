@@ -2,10 +2,11 @@
 // Kalau terisi, situs memakai isi spreadsheet. Data di bawah hanya cadangan saat spreadsheet tidak bisa dibuka.
 const SPREADSHEET = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSfCKHrtJ4nKaVTgF4dqNO-9ljQvYjKTCIBWFZT18FtkmkuMls-lqQ3SCTghRau_iUG6p01Hdr2HxB6/pubhtml";
 
+// Nomor ini dipakai selama baris WhatsApp di spreadsheet masih kosong.
 // Nomor WhatsApp pakai 62, tanpa + dan tanpa spasi. Contoh: "6281234567890"
 // Sosmed: isi nama akun dan link lengkapnya. Yang kosong tampil "belum diisi".
 const KONTAK = {
-  whatsapp: "",
+  whatsapp: "62859130957253",
   sosmed: [
     { jenis: "tiktok", nama: "TikTok", akun: "", link: "" },
     { jenis: "instagram", nama: "Instagram", akun: "", link: "" },

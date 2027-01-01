@@ -65,7 +65,7 @@ function susun(teks) {
     if (kunci === "kontak") {
       if (nama.toLowerCase() === "whatsapp") {
         kontak.tanpaWa = false;
-        kontak.whatsapp = rapikanNomor(ambil("link").replace(/.*wa\.me\//, "").replace(/\?.*/, ""));
+        kontak.whatsapp = rapikanNomor(ambil("link").replace(/.*wa\.me\//, "").replace(/\?.*/, "")) || KONTAK.whatsapp;
       }
       else {
         const link = rapikanLink(ambil("link"));
