@@ -84,7 +84,9 @@ footer b{font-size:20px;font-weight:500}footer .sosmed{margin:0 0 0 auto}
 @media(max-width:760px){
   section,footer{margin-top:80px}#katalog{margin-top:56px}
   header nav{display:none}.depan{margin-top:32px}
-  .tab{margin:0 -8px;padding:0 16px}.tab button{gap:8px;padding:0 14px 0 10px;font-size:16px}
+  /* Tab pertama rata dengan tepi panel, jadi sudut kiri panel dibuat siku saat tab itu aktif. */
+  .tab{margin:0 -8px;padding:0 14px 0 0}.tab button:first-child::before{display:none}
+  .tab:has(button:first-child[aria-pressed=true])+.panel{border-top-left-radius:0}.tab button{gap:8px;padding:0 14px 0 10px;font-size:16px}
   .panjang{display:none}.pendek{display:inline}
   .panel{margin:0 -8px;padding:20px 16px 28px}
   .daftar,.recheck,.ceklis{grid-template-columns:minmax(0,1fr)}
