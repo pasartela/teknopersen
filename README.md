@@ -8,7 +8,7 @@ Situs: https://pasartela.github.io/teknopersen/
 
 Isi katalog dan kontak diambil dari Google Sheets. Ubah spreadsheet-nya, lalu tunggu sekitar 5 menit. Tidak perlu mengubah kode.
 
-Kolom: tampil, tab, sub, nama, harga, link, alasan, catatan, foto. Khusus kartu gadget, boleh kosong: tier, kondisi, label, pilihan, spek.
+Kolom: tab, jenis, nama, keterangan, harga, link, foto, label. Penjelasannya ada di lembar Petunjuk.
 
 - `data.js`: link spreadsheet, dan data cadangan kalau spreadsheet tidak bisa dibuka.
 - `sheet.js`: membaca spreadsheet.

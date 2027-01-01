@@ -1,5 +1,5 @@
-// Membaca katalog dan kontak dari Google Sheets. Kolomnya: tampil, tab, sub, nama, harga, link, alasan, catatan, foto.
-// Khusus gadget, boleh kosong: tier, kondisi, label, pilihan, spek (dipisah koma atau baris baru).
+// Membaca katalog dan kontak dari Google Sheets. Kolomnya: tab, jenis, nama, keterangan, harga, link, foto, label.
+// Format lama masih dibaca: tampil, sub, alasan, catatan, tier, kondisi, pilihan, spek.
 
 // Kata yang bisa ditulis di kolom foto.
 const IKON = {
@@ -57,6 +57,24 @@ function akunDari(link) {
   return a && !a.startsWith("@") ? `@${a}` : a;
 }
 
+const pecah = (t) => t.split(/\n|;|,\s+/).map((x) => x.trim()).filter(Boolean);
+// "Tier S, Bekas, #2 Terlaris, Pilihan Mimin" dibagi ke tempatnya masing-masing di kartu.
+function bacaLabel(t) {
+  const h = {};
+  for (const x of pecah(t)) {
+    const j = /^tier\s/i.test(x) ? "tier" : /^(baru|bekas)$/i.test(x) ? "kondisi" : /^pilihan\b/i.test(x) ? "pilihan" : "label";
+    h[j] = h[j] ? `${h[j]}, ${x}` : x;
+  }
+  return h;
+}
+// Daftar berkoma tanpa titik di akhir jadi poin spek. Kalimat biasa: yang pertama di kartu, sisanya di Detail.
+function bacaKeterangan(t, gadget) {
+  if (!gadget) return { alasan: t };
+  if (/,\s|;|\n/.test(t) && !/[.!?]$/.test(t)) return { spek: pecah(t) };
+  const m = t.match(/^(.+?[.!?])\s+(.+)$/s);
+  return m ? { alasan: m[1], catatan: m[2] } : { alasan: t };
+}
+
 function susun(teks) {
   const baris = bacaCsv(teks).map((b) => b.map((s) => s.trim()));
   const judul = baris.shift().map((j) => j.toLowerCase());
@@ -66,7 +84,7 @@ function susun(teks) {
   for (const b of baris) {
     const ambil = (j) => b[judul.indexOf(j)] || "";
     const nama = ambil("nama"), tab = ambil("tab"), kunci = tab.toLowerCase();
-    if (!nama || !tab || /^(tidak|no|false)$/i.test(ambil("tampil"))) continue;
+    if (!nama || !tab || /^(tidak|no|false)$/i.test(ambil("tampil")) || /^sembunyi/i.test(ambil("label"))) continue;
     if (kunci === "kontak") {
       if (nama.toLowerCase() === "whatsapp") {
         kontak.tanpaWa = false;
@@ -83,13 +101,14 @@ function susun(teks) {
       const jenis = Object.hasOwn(JENIS_TAB, kunci) ? JENIS_TAB[kunci] : { nama: tab, gambar: IKON.website, tombol: "Buka link" };
       kategori.push(k = { kunci, sub: [], ...jenis });
     }
-    const namaSub = ambil("sub") || "Lainnya";
+    const namaSub = ambil("jenis") || ambil("sub") || "Lainnya";
+    const l = bacaLabel(ambil("label")), t = bacaKeterangan(ambil("keterangan"), k.shopee);
     let s = k.sub.find((x) => x.nama.toLowerCase() === namaSub.toLowerCase());
     if (!s) k.sub.push(s = { nama: namaSub, isi: [] });
     s.isi.push({ nama, harga: rapikanHarga(ambil("harga")), link: rapikanLink(ambil("link")),
-      tier: ambil("tier").replace(/^tier\s*/i, "").toUpperCase(), kondisi: ambil("kondisi"), label: ambil("label"), pilihan: ambil("pilihan"),
-      spek: ambil("spek").split(/\n|;|,\s+/).map((x) => x.trim()).filter(Boolean),
-      alasan: ambil("alasan"), catatan: ambil("catatan"), gambar: rapikanFoto(ambil("foto"), namaSub, k.gambar, nama) });
+      tier: (ambil("tier") || l.tier || "").replace(/^tier\s*/i, "").toUpperCase(), kondisi: ambil("kondisi") || l.kondisi, label: l.label, pilihan: ambil("pilihan") || l.pilihan,
+      spek: t.spek || pecah(ambil("spek")),
+      alasan: t.alasan || ambil("alasan"), catatan: t.catatan || ambil("catatan"), gambar: rapikanFoto(ambil("foto"), namaSub, k.gambar, nama) });
   }
   if (!kategori.length) throw new Error("Spreadsheet kosong");
   return { kategori, kontak };
