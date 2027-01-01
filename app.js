@@ -7,7 +7,7 @@ const aman = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt
 function tampilKontak(k) {
   $("#wa").innerHTML = k.whatsapp
     ? `<a class="btn kuning" href="https://wa.me/${aman(k.whatsapp)}?text=${encodeURIComponent("Halo Teknopersen, saya mau tanya soal gadget.")}" ${luar}>${ikon("whatsapp")}Tanya lewat WhatsApp</a>`
-    : k.dariSheet ? "" : `<span class="btn">${ikon("whatsapp")}Nomor WhatsApp belum diisi</span>`;
+    : k.tanpaWa ? "" : `<span class="btn">${ikon("whatsapp")}WhatsApp menyusul</span>`;
   const isi = k.sosmed.map((s) => {
     const gambar = document.getElementById(`i-${s.jenis}`) ? ikon(s.jenis) : "";
     if (s.link) return `<li><a href="${aman(s.link)}" ${luar}>${gambar}<span>${aman(s.nama)}<small>${aman(s.akun)}</small></span></a></li>`;

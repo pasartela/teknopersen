@@ -56,14 +56,17 @@ function susun(teks) {
   const baris = bacaCsv(teks).map((b) => b.map((s) => s.trim()));
   const judul = baris.shift().map((j) => j.toLowerCase());
   if (!["tab", "nama", "link"].every((j) => judul.includes(j))) throw new Error("Kolom spreadsheet tidak cocok");
-  const kontak = { whatsapp: "", sosmed: [], dariSheet: true };
+  const kontak = { whatsapp: "", sosmed: [], dariSheet: true, tanpaWa: true };
   const kategori = [];
   for (const b of baris) {
     const ambil = (j) => b[judul.indexOf(j)] || "";
     const nama = ambil("nama"), tab = ambil("tab"), kunci = tab.toLowerCase();
     if (!nama || !tab || /^(tidak|no|false)$/i.test(ambil("tampil"))) continue;
     if (kunci === "kontak") {
-      if (nama.toLowerCase() === "whatsapp") kontak.whatsapp = rapikanNomor(ambil("link").replace(/.*wa\.me\//, "").replace(/\?.*/, ""));
+      if (nama.toLowerCase() === "whatsapp") {
+        kontak.tanpaWa = false;
+        kontak.whatsapp = rapikanNomor(ambil("link").replace(/.*wa\.me\//, "").replace(/\?.*/, ""));
+      }
       else {
         const link = rapikanLink(ambil("link"));
         kontak.sosmed.push({ jenis: nama.toLowerCase(), nama, link, akun: link && akunDari(link) });

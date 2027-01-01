@@ -24,21 +24,21 @@ nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radi
 .merek{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px;font-weight:500;text-decoration:none}
 header nav{margin-left:auto}
 .depan{margin-top:64px}
-.intro{max-width:34ch;margin:20px 0 28px;color:var(--soft);font-size:clamp(20px,2.4vw,27px);line-height:1.35}
+.intro{max-width:34ch;margin:18px 0 22px;color:var(--soft);font-size:clamp(20px,2.4vw,27px);line-height:1.35}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--s2);text-decoration:none}
 .btn:hover{background:var(--s3)}
 .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
 .btn.kuning{background:var(--acc);color:#000}.btn.kuning:hover{background:#fff27a}
 .btn.terang{background:var(--fg);color:var(--bg)}.btn.terang:hover{background:var(--soft)}
 span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px var(--edge)}
-.sosmed{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:20px}
+.sosmed{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:16px}.sosmed:empty{display:none}
 .sosmed li>*{display:flex;align-items:center;gap:12px;min-height:48px;text-decoration:none}
 .sosmed svg{width:24px;height:24px;fill:currentColor}
 .sosmed span{line-height:1.25}.sosmed small{display:block;color:var(--mut);font-size:15px}
 .sosmed a:hover span{text-decoration:underline;text-underline-offset:4px}
 .sosmed .kosong{color:var(--mut)}
 
-#katalog{margin-top:80px}
+#katalog{margin-top:36px}
 /* Tab menyatu dengan panel di bawahnya, seperti tab browser. */
 .tab{display:flex;padding:0 24px;overflow-x:auto;scrollbar-width:none}
 .tab button{position:relative;display:flex;flex:none;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 18px;border:0;border-radius:14px 14px 0 0;background:none;color:var(--soft);font-size:17px}
@@ -82,7 +82,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:104px}
 footer b{font-size:20px;font-weight:500}footer .sosmed{margin:0 0 0 auto}
 
 @media(max-width:760px){
-  section,footer{margin-top:80px}#katalog{margin-top:56px}
+  section,footer{margin-top:80px}#katalog{margin-top:28px}
   header nav{display:none}.depan{margin-top:32px}
   /* Tab pertama rata dengan tepi panel, jadi sudut kiri panel dibuat siku saat tab itu aktif. */
   .tab{margin:0 -8px;padding:0 14px 0 0}.tab button:first-child::before{display:none}
