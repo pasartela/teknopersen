@@ -109,7 +109,7 @@ footer b{font-size:20px;font-weight:500}footer .sosmed{justify-content:center;ma
 @media(max-width:1000px){.daftar.kartu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
   section,footer{margin-top:80px}#katalog{margin-top:20px}
-  nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}header{gap:8px}header .btn{min-height:44px;padding:0 16px;font-size:16px}.tema{width:44px;height:44px}
+  nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}header{gap:8px}header .btn{justify-content:center;width:44px;min-height:44px;padding:0}header .btn span{display:none}.tema{width:44px;height:44px}
   .depan{margin-top:14px}.intro{font-size:17px}
   .tab{margin:0 -8px;padding:0 14px}.tab button{gap:7px;padding:0 12px 0 10px;font-size:13px}.tab img{width:20px;height:20px}
   .panjang{display:none}.pendek{display:inline}
