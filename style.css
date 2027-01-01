@@ -1,12 +1,9 @@
 @font-face{font-family:Outfit;font-weight:100 900;font-display:swap;src:url(outfit.woff2) format("woff2")}
-:root{color-scheme:dark;--acc:#ffe600;--bg:#1c1c1b;--fg:#fff;--soft:#d2d2cf;--mut:#a8a8a4;--s1:#292927;--panel:#434340;--pil:#5a5a56;--pmut:#c6c6c1;--sinar:#ffe60026;--kartu:#1c1c1b;--harga:#ffe600;--s2:#383836;--s3:#484845;--edge:#7e7e79;--glow:#a8900066;--glow2:#8a432a55}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#141414;--soft:#44443f;--mut:#666660;--s1:#f1f1ee;--panel:#dcdcd6;--pil:#f4f4f1;--pmut:#50504b;--sinar:#ffe60040;--kartu:#fff;--harga:#141414;--s2:#e9e9e5;--s3:#dadad4;--edge:#85857e;--glow:#ffe60077;--glow2:#ffb84d33}
+:root{color-scheme:dark;--acc:#ffe600;--bg:#1c1c1b;--fg:#fff;--soft:#d2d2cf;--mut:#a8a8a4;--s1:#292927;--panel:#434340;--pil:#5a5a56;--pmut:#c6c6c1;--s2:#383836;--s3:#484845;--edge:#7e7e79;--glow:#a8900066;--glow2:#8a432a55}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#141414;--soft:#44443f;--mut:#666660;--s1:#f1f1ee;--panel:#dcdcd6;--pil:#f4f4f1;--pmut:#50504b;--s2:#e9e9e5;--s3:#dadad4;--edge:#85857e;--glow:#ffe60077;--glow2:#ffb84d33}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;padding:24px max(20px,calc((100vw - 1120px)/2)) 48px;color:var(--fg);font:400 17px/1.5 Outfit,"Segoe UI",sans-serif;}
-/* Cahaya kuning samar yang diam di latar saat halaman digulir. */
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 30vmax at 96% -4%,var(--glow),#0000 72%),radial-gradient(42vmax 36vmax at -8% 46%,var(--sinar),#0000 72%),radial-gradient(46vmax 32vmax at 104% 96%,var(--sinar),#0000 72%)}
-html{background:var(--bg)}
+body{margin:0;padding:24px max(20px,calc((100vw - 1120px)/2)) 48px;color:var(--fg);font:400 17px/1.5 Outfit,"Segoe UI",sans-serif;background:radial-gradient(620px 340px at 92% -30px,var(--glow),#0000 72%),radial-gradient(460px 230px at 64% -50px,var(--glow2),#0000 72%) no-repeat var(--bg)}
 ul{margin:0;padding:0;list-style:none}p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{display:block}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 h1,h2,h3{margin:0;text-wrap:balance}
@@ -66,36 +63,10 @@ span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px v
 .daftar li{display:flex;gap:20px}
 .daftar img{flex:none;width:80px;height:80px;border-radius:12px;object-fit:contain}.daftar img.bulat,.recheck div>img{border-radius:50%}
 h3{margin-bottom:4px;font-size:22px;font-weight:500;line-height:1.25}
-.daftar .redup{font-size:16px}
+.daftar .redup{font-size:16px}.harga{font-size:19px}
 .daftar a,.nanti{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 20px;border-radius:99px;text-decoration:none}
 .daftar a{background:var(--s2)}.daftar a:hover{background:var(--s3)}
 .nanti{color:var(--mut);font-size:16px;box-shadow:inset 0 0 0 1px var(--edge)}
-/* Kartu gadget */
-.daftar.kartu{grid-template-columns:repeat(3,1fr);gap:20px}
-.daftar.kartu>li{position:relative;flex-direction:column;gap:0;overflow:hidden;border-radius:18px;background:var(--kartu)}
-.foto{position:relative;display:grid;place-items:center;aspect-ratio:16/10;background:#fff}
-.foto:has(.ikon){background:radial-gradient(circle at 50% 55%,#ffe60038,#0000 65%) var(--s2)}
-.kartu .foto img{position:absolute;inset:0;width:100%;height:100%;padding:8px;border-radius:0}.kartu .foto img.ikon{position:static;width:96px;height:96px;padding:0}
-.cap{position:absolute;padding:5px 12px;border-radius:99px;background:#1c1c1b;color:#fff;font-size:14px;font-weight:600;line-height:1.3}
-.tier{top:12px;left:12px;border-radius:8px}.t-S{color:#cda6ff}.t-A{color:#8fd0ff}.t-B{color:#8be39b}.t-C{color:#ffc27a}
-.kondisi{top:12px;right:12px;color:#ffae66;text-transform:uppercase}.kondisi.baru{color:#8be39b}
-.label{bottom:12px;left:12px;background:var(--acc);color:#000}
-.isi{display:flex;flex:1;flex-direction:column;padding:18px 18px 20px;--mut:var(--pmut)}
-.isi h3{margin-bottom:8px;font-weight:600}
-.spek li{display:flex;gap:10px;color:var(--pmut);font-size:16px}
-.spek li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:2px;background:var(--harga)}
-.daftar .spek{display:block}.kartu .spek li{flex-direction:row;gap:10px;overflow:visible;border-radius:0;background:none}
-.bawah{margin-top:auto;padding-top:18px}
-.harga{margin-bottom:12px;color:var(--harga);font-size:26px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.aksi{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
-.aksi>*{display:flex!important;align-items:center;justify-content:center;min-height:48px;margin:0!important;padding:0 10px!important;border:0;border-radius:12px!important;background:none;font-size:16px;font-weight:600;text-align:center;text-decoration:none}
-.aksi>button,.aksi .nanti{box-shadow:inset 0 0 0 1px var(--edge)}.aksi .nanti{font-weight:400}
-.aksi>button:hover{background:var(--s1)}
-.aksi .beli{background:var(--acc);color:#000}.aksi .beli:hover{background:#fff27a}
-dialog{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:28px;border:0;border-radius:20px;background:var(--kartu);color:var(--fg);--mut:var(--pmut)}
-dialog::backdrop{background:#000a}
-dialog h2{margin:0 52px 8px 0;font-size:26px}dialog p+p,dialog .spek+p{margin-top:12px}dialog .aksi{margin-top:24px}
-dialog form{position:absolute;top:16px;right:16px}dialog form button{width:44px;height:44px;border:0;border-radius:50%;background:var(--s2);font-size:24px;line-height:1}
 .afiliasi{text-align:center;margin-top:40px;font-size:16px}
 
 .recheck{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
@@ -109,7 +80,6 @@ footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align
 footer b{font-size:20px;font-weight:500}footer .sosmed{justify-content:center;margin:0}
 .hak{margin-top:8px;font-size:16px}
 
-@media(max-width:1000px){.daftar.kartu{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
   section,footer{margin-top:80px}#katalog{margin-top:20px}
   nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}header{gap:8px}header .btn{min-height:44px;padding:0 16px;font-size:16px}.tema{width:44px;height:44px}
@@ -122,5 +92,4 @@ footer b{font-size:20px;font-weight:500}footer .sosmed{justify-content:center;ma
   .recheck{gap:36px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:600px){.daftar.kartu{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:360px){.aksi{gap:8px}.aksi>*{padding:0 4px!important;font-size:14px;white-space:nowrap}nav{display:none}.tab button{gap:4px;padding:0 7px 0 5px;font-size:12px;letter-spacing:0}.tab img{width:16px;height:16px}}
+@media(max-width:360px){nav{display:none}.tab button{gap:4px;padding:0 7px 0 5px;font-size:12px;letter-spacing:0}.tab img{width:16px;height:16px}}
