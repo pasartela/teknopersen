@@ -68,7 +68,6 @@ function tampil() {
   $(".daftar").innerHTML = isi.map(kartu).join("");
   // Foto yang gagal dimuat diganti ikon.
   document.querySelectorAll(".daftar img").forEach((i) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = tab.gambar; }));
-  $(".afiliasi").hidden = !tab.shopee;
 }
 function bukaTab(k, s = "Semua") {
   tab = k;
