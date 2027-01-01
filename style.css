@@ -21,14 +21,14 @@ nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radi
 .tema{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--s2)}
 .tema svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6}.tema .isi{fill:currentColor}
 
-.merek{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
-header{align-items:flex-start}header nav{margin-left:auto}header nav,.tema{margin-top:18px}
-.simbol{display:flex;gap:4px;margin:10px 0 0 -2px}
+.merek{display:inline-flex;flex-direction:column;align-items:center;gap:8px;font-size:24px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+#wa{margin-left:auto}header .btn{min-height:48px;padding:0 20px;gap:10px}
+.simbol{display:flex;justify-content:center;gap:4px;margin-top:6px}
 .simbol li>*{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
 .simbol svg{width:24px;height:24px;fill:currentColor}.simbol span{color:var(--soft)}
 .simbol a:hover{background:var(--acc);color:#000}
-.depan{margin-top:44px}
-.intro{max-width:34ch;margin:18px 0 22px;color:var(--soft);font-size:clamp(20px,2.4vw,27px);line-height:1.35}
+.depan{margin-top:24px;text-align:center}.depan h1{margin:28px auto 0}
+.intro{max-width:34ch;margin:18px auto 0;color:var(--soft);font-size:clamp(20px,2.4vw,27px);line-height:1.35}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--s2);text-decoration:none}
 .btn:hover{background:var(--s3)}
 .btn svg{width:22px;height:22px;flex:none;fill:currentColor}
@@ -44,10 +44,10 @@ span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px v
 
 #katalog{margin-top:36px}
 /* Tab menyatu dengan panel di bawahnya, seperti tab browser. */
-.tab{display:flex;padding:0 24px;overflow-x:auto;scrollbar-width:none}
-.tab button{position:relative;display:flex;flex:none;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 18px;border:0;border-radius:14px 14px 0 0;background:none;color:var(--soft);font-size:17px}
+.tab{display:flex;justify-content:safe center;padding:0 24px;overflow-x:auto;scrollbar-width:none}
+.tab button{position:relative;display:flex;flex:none;align-items:center;gap:10px;min-height:50px;padding:0 24px 0 18px;border:0;border-radius:14px 14px 0 0;background:none;color:var(--soft);font-size:14px;font-weight:500;letter-spacing:.03em;text-transform:uppercase}
 .tab img{width:24px;height:24px;object-fit:contain}.pendek{display:none}
-.tab [aria-pressed=true]{background:var(--panel);color:var(--fg);font-weight:500}
+.tab [aria-pressed=true]{background:var(--panel);color:var(--fg);font-weight:600}
 .tab [aria-pressed=true]::before,.tab [aria-pressed=true]::after{content:"";position:absolute;bottom:0;width:14px;height:14px}
 .tab [aria-pressed=true]::before{right:100%;background:radial-gradient(circle at 0 0,#0000 13.5px,var(--panel) 14px)}
 .tab [aria-pressed=true]::after{left:100%;background:radial-gradient(circle at 100% 0,#0000 13.5px,var(--panel) 14px)}
@@ -55,7 +55,7 @@ span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px v
 .tab :focus-visible{outline-offset:-4px}
 @media(hover:hover){.tab [aria-pressed=false]:hover span{color:var(--fg)}}
 .panel{--mut:var(--pmut);--edge:var(--pmut);--s2:var(--pil);--s3:color-mix(in srgb,var(--pil) 82%,var(--fg));padding:28px 32px 36px;border-radius:20px;background:var(--panel)}
-.saring{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:36px}
+.saring{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:36px}
 .saring button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--pil);color:var(--fg)}
 .saring [aria-pressed=true]{background:var(--fg);color:var(--bg)}
 @media(hover:hover){:is(nav a,.tema,.saring button):hover{background:var(--acc);color:#000}}
@@ -67,7 +67,7 @@ h3{margin-bottom:4px;font-size:22px;font-weight:500;line-height:1.25}
 .daftar a,.nanti{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 20px;border-radius:99px;text-decoration:none}
 .daftar a{background:var(--s2)}.daftar a:hover{background:var(--s3)}
 .nanti{color:var(--mut);font-size:16px;box-shadow:inset 0 0 0 1px var(--edge)}
-.afiliasi{margin-top:40px;font-size:16px}
+.afiliasi{text-align:center;margin-top:40px;font-size:16px}
 
 .recheck{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
 .recheck h2{margin:20px 0 16px}.recheck p+p{margin-top:8px}
@@ -76,21 +76,20 @@ figure{margin:0}figure img{width:100%;height:auto;border-radius:14px;box-shadow:
 figcaption{margin-top:12px;color:var(--mut);font-size:15px}
 :root:not([data-theme=light]) .siang,[data-theme=light] .gelap{display:none}
 
-footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:104px}
-footer b{font-size:20px;font-weight:500}footer .sosmed{margin:0 0 0 auto}
-.hak{width:100%;margin-top:16px;font-size:16px}
+footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin-top:104px}
+footer b{font-size:20px;font-weight:500}footer .sosmed{justify-content:center;margin:0}
+.hak{margin-top:8px;font-size:16px}
 
 @media(max-width:760px){
   section,footer{margin-top:80px}#katalog{margin-top:28px}
-  header nav{display:none}.merek{gap:12px;font-size:24px}.merek img{width:72px;height:72px}.tema{margin-top:12px}.depan{margin-top:32px}
-  /* Tab pertama rata dengan tepi panel, jadi sudut kiri panel dibuat siku saat tab itu aktif. */
-  .tab{margin:0 -8px;padding:0 14px 0 0}.tab button:first-child::before{display:none}
-  .tab:has(button:first-child[aria-pressed=true])+.panel{border-top-left-radius:0}.tab button{gap:8px;padding:0 14px 0 10px;font-size:16px}
+  nav a{padding:0 10px;font-size:16px}nav{margin-left:-10px}header{gap:8px}header .btn{min-height:44px;padding:0 16px;font-size:16px}.tema{width:44px;height:44px}
+  .depan{margin-top:20px}.depan h1{margin-top:20px}
+  .tab{margin:0 -8px;padding:0 14px}.tab button{gap:7px;padding:0 12px 0 10px;font-size:13px}.tab img{width:20px;height:20px}
   .panjang{display:none}.pendek{display:inline}
-  .panel{margin:0 -8px;padding:20px 16px 28px}
+  .panel{margin:0 -8px;padding:20px 16px 28px;border-radius:14px}
   .daftar,.recheck{grid-template-columns:minmax(0,1fr)}
   .daftar{gap:36px}.daftar li{gap:16px}.daftar img{width:60px;height:60px}
-  .recheck{gap:36px}footer .sosmed{width:100%;margin:0}
+  .recheck{gap:36px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:360px){.tab button{gap:5px;padding:0 8px 0 5px;font-size:14px}.tab img{width:18px;height:18px}}
+@media(max-width:360px){nav{display:none}.tab button{gap:4px;padding:0 7px 0 5px;font-size:12px;letter-spacing:0}.tab img{width:16px;height:16px}}
