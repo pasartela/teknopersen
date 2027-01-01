@@ -13,7 +13,13 @@ function tampilKontak(k) {
     if (s.link) return `<li><a href="${aman(s.link)}" ${luar}>${gambar}<span>${aman(s.nama)}<small>${aman(s.akun)}</small></span></a></li>`;
     return k.dariSheet ? "" : `<li><span class="kosong">${gambar}<span>${aman(s.nama)}<small>belum diisi</small></span></span></li>`;
   }).join("");
-  document.querySelectorAll(".sosmed").forEach((u) => (u.innerHTML = isi));
+  $(".sosmed").innerHTML = isi;
+  // Simbol di bawah logo: TikTok, Instagram, dan Threads selalu tampil. Yang lain tampil kalau link-nya ada.
+  const utama = KONTAK.sosmed.map((u) => k.sosmed.find((s) => s.jenis === u.jenis && s.link) || u);
+  const lain = k.sosmed.filter((s) => s.link && !utama.includes(s) && document.getElementById(`i-${s.jenis}`));
+  $(".simbol").innerHTML = [...utama, ...lain].map((s) => s.link
+    ? `<li><a href="${aman(s.link)}" ${luar} aria-label="${aman(s.nama)}">${ikon(s.jenis)}</a></li>`
+    : `<li><span role="img" aria-label="${aman(s.nama)}, link menyusul">${ikon(s.jenis)}</span></li>`).join("");
 }
 
 // Katalog: tab (gadget, aplikasi, website), lalu saringan per sub

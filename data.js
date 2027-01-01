@@ -10,7 +10,7 @@ const KONTAK = {
   sosmed: [
     { jenis: "tiktok", nama: "TikTok", akun: "", link: "" },
     { jenis: "instagram", nama: "Instagram", akun: "", link: "" },
-    { jenis: "youtube", nama: "YouTube", akun: "", link: "" },
+    { jenis: "threads", nama: "Threads", akun: "", link: "" },
   ],
 };
 
