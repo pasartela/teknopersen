@@ -51,15 +51,15 @@ const KATEGORI = [
   ] },
   { id: "aplikasi", nama: "Aplikasi", gambar: "gambar/aplikasi.webp", tombol: "Unduh aplikasi", sub: [
     { nama: "Android", isi: [
-      { nama: "LocalSend", gambar: "gambar/aplikasi.webp", link: "https://localsend.org/download",
+      { nama: "LocalSend", gambar: "gambar/localsend.webp", link: "https://localsend.org/download",
         alasan: "Kirim file antarperangkat tanpa kabel dan tanpa internet.", catatan: "Kedua perangkat harus di Wi-Fi yang sama." },
-      { nama: "VLC untuk Android", gambar: "gambar/aplikasi.webp", link: "https://www.videolan.org/vlc/download-android.html",
+      { nama: "VLC untuk Android", gambar: "gambar/vlc.webp", link: "https://www.videolan.org/vlc/download-android.html",
         alasan: "Memutar hampir semua format video, tanpa iklan.", catatan: "" },
     ] },
     { nama: "iOS", isi: [
-      { nama: "LocalSend", gambar: "gambar/aplikasi.webp", link: "https://localsend.org/download",
+      { nama: "LocalSend", gambar: "gambar/localsend.webp", link: "https://localsend.org/download",
         alasan: "Kirim file antarperangkat tanpa kabel dan tanpa internet.", catatan: "Kedua perangkat harus di Wi-Fi yang sama." },
-      { nama: "VLC untuk iOS", gambar: "gambar/aplikasi.webp", link: "https://www.videolan.org/vlc/download-ios.html",
+      { nama: "VLC untuk iOS", gambar: "gambar/vlc.webp", link: "https://www.videolan.org/vlc/download-ios.html",
         alasan: "Memutar hampir semua format video, tanpa iklan.", catatan: "" },
     ] },
     { nama: "Windows", isi: [
@@ -71,13 +71,13 @@ const KATEGORI = [
     { nama: "Cek perangkat", isi: [
       { nama: "Recheck Laptop by Teknopersen", gambar: "gambar/recheck.png", link: "https://pasartela.github.io/recheck/",
         alasan: "Tes keyboard, layar, speaker, mic, dan kamera laptop.", catatan: "Gratis, tanpa instalasi." },
-      { nama: "Fast.com", gambar: "gambar/website.webp", link: "https://fast.com/",
+      { nama: "Fast.com", gambar: "gambar/fast.webp", link: "https://fast.com/",
         alasan: "Cek kecepatan internet. Tesnya langsung jalan saat dibuka.", catatan: "" },
     ] },
     { nama: "Edit gambar", isi: [
-      { nama: "Photopea", gambar: "gambar/website.webp", link: "https://www.photopea.com/",
+      { nama: "Photopea", gambar: "gambar/photopea.webp", link: "https://www.photopea.com/",
         alasan: "Edit foto dan file PSD langsung di browser.", catatan: "Versi gratisnya menampilkan iklan." },
-      { nama: "Squoosh", gambar: "gambar/website.webp", link: "https://squoosh.app/",
+      { nama: "Squoosh", gambar: "gambar/squoosh.webp", link: "https://squoosh.app/",
         alasan: "Mengecilkan ukuran foto sambil membandingkan hasilnya.", catatan: "" },
     ] },
   ] },

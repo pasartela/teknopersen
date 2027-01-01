@@ -5,6 +5,7 @@
 const IKON = {
   laptop: "gambar/laptop.webp", tws: "gambar/tws.webp", ssd: "gambar/simpan.webp", charger: "gambar/charger.webp",
   mouse: "gambar/mouse.webp", aplikasi: "gambar/aplikasi.webp", website: "gambar/website.webp", recheck: "gambar/recheck.png",
+  localsend: "gambar/localsend.webp", vlc: "gambar/vlc.webp", photopea: "gambar/photopea.webp", squoosh: "gambar/squoosh.webp", fast: "gambar/fast.webp",
 };
 const JENIS_TAB = {
   gadget: { nama: "Rekomendasi gadget", pendek: "Gadget", gambar: IKON.tws, tombol: "Beli di Shopee", shopee: true },
@@ -40,8 +41,11 @@ function rapikanNomor(n) {
   return a.startsWith("0") ? `62${a.slice(1)}` : a.startsWith("8") ? `62${a}` : a;
 }
 const rapikanHarga = (h) => /^\d{4,}$/.test(h) ? `Rp${Number(h).toLocaleString("id-ID")}` : h;
-function rapikanFoto(f, sub, bawaan) {
+function rapikanFoto(f, sub, bawaan, nama) {
   const kata = f.toLowerCase();
+  // Foto kosong atau masih ikon umum: pakai logo kalau kata pertama namanya dikenal, misalnya "VLC untuk iOS".
+  const awal = nama.toLowerCase().split(/[\s.]/)[0];
+  if (["", "aplikasi", "website"].includes(kata) && Object.hasOwn(IKON, awal)) return IKON[awal];
   if (Object.hasOwn(IKON, kata)) return IKON[kata];
   const drive = f.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/);
   if (drive) return `https://drive.google.com/thumbnail?id=${drive[1]}&sz=w400`;
@@ -85,7 +89,7 @@ function susun(teks) {
     s.isi.push({ nama, harga: rapikanHarga(ambil("harga")), link: rapikanLink(ambil("link")),
       tier: ambil("tier").replace(/^tier\s*/i, "").toUpperCase(), kondisi: ambil("kondisi"), label: ambil("label"), pilihan: ambil("pilihan"),
       spek: ambil("spek").split(/\n|;|,\s+/).map((x) => x.trim()).filter(Boolean),
-      alasan: ambil("alasan"), catatan: ambil("catatan"), gambar: rapikanFoto(ambil("foto"), namaSub, k.gambar) });
+      alasan: ambil("alasan"), catatan: ambil("catatan"), gambar: rapikanFoto(ambil("foto"), namaSub, k.gambar, nama) });
   }
   if (!kategori.length) throw new Error("Spreadsheet kosong");
   return { kategori, kontak };

@@ -37,19 +37,15 @@ const tautan = (g, kelas = "") => g.link
   : `<span class="nanti">Link menyusul</span>`;
 const daftarSpek = (g) => g.spek?.length ? `<ul class="spek">${g.spek.map((s) => `<li>${aman(s)}</li>`).join("")}</ul>` : "";
 
-const baris = (g) => `<li>
-    <img src="${aman(g.gambar)}" alt="" referrerpolicy="no-referrer"${g.gambar === IKON.recheck ? ' class="bulat"' : ""}>
-    <div><h3>${aman(g.nama)}</h3><p>${aman(g.alasan)}</p>${g.catatan ? `<p class="redup">${aman(g.catatan)}</p>` : ""}${tautan(g)}</div></li>`;
-
 const kartu = (g, i) => `<li>
-    <div class="foto"><img src="${aman(g.gambar)}" alt="" loading="lazy" referrerpolicy="no-referrer"${Object.values(IKON).includes(g.gambar) ? ' class="ikon"' : ""}>
+    <div class="foto"><img src="${aman(g.gambar)}" alt="" loading="lazy" referrerpolicy="no-referrer"${!tab.shopee || Object.values(IKON).includes(g.gambar) ? ` class="ikon${g.gambar === IKON.recheck ? " bulat" : ""}"` : ""}>
       ${g.tier ? `<span class="cap tier t-${aman(g.tier[0])}">Tier ${aman(g.tier)}</span>` : ""}
       ${g.kondisi ? `<span class="cap kondisi${/^baru$/i.test(g.kondisi) ? " baru" : ""}">${aman(g.kondisi)}</span>` : ""}
       ${g.label ? `<span class="cap label">${aman(g.label)}</span>` : ""}</div>
     <div class="isi">${g.pilihan ? `<p class="pilihan">${aman(g.pilihan)}</p>` : ""}<h3>${aman(g.nama)}</h3>
       ${daftarSpek(g) || `<p class="redup">${aman(g.alasan)}</p>`}
       <div class="bawah">${g.harga ? `<p class="harga">${aman(g.harga)}</p>` : ""}
-      <div class="aksi"><button data-i="${i}" aria-label="Detail ${aman(g.nama)}">Detail</button>${tautan(g, "beli")}</div></div></div></li>`;
+      <div class="aksi">${tab.shopee ? `<button data-i="${i}" aria-label="Detail ${aman(g.nama)}">Detail</button>` : ""}${tautan(g, "beli")}</div></div></div></li>`;
 
 // Jendela detail
 const jendela = $("#detail");
@@ -69,8 +65,7 @@ function tampil() {
   const isi = tab.sub.filter((s) => sub === "Semua" || s.nama === sub).flatMap((s) => s.isi)
     .filter((g, i, semua) => sub !== "Semua" || semua.findIndex((x) => x.nama === g.nama) === i);
   tampilan = isi;
-  $(".daftar").classList.toggle("kartu", !!tab.shopee);
-  $(".daftar").innerHTML = isi.map(tab.shopee ? kartu : baris).join("");
+  $(".daftar").innerHTML = isi.map(kartu).join("");
   // Foto yang gagal dimuat diganti ikon.
   document.querySelectorAll(".daftar img").forEach((i) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = tab.gambar; }));
   $(".afiliasi").hidden = !tab.shopee;
