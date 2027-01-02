@@ -67,7 +67,7 @@ function tampil() {
   tampilan = isi;
   $(".daftar").innerHTML = isi.map(kartu).join("");
   // Foto yang gagal dimuat diganti ikon.
-  document.querySelectorAll(".daftar img").forEach((i) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = tab.gambar; }));
+  document.querySelectorAll(".daftar img").forEach((i, n) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = isi[n].ikon || tab.gambar; }));
 }
 function bukaTab(k, s = "Semua") {
   tab = k;
@@ -83,7 +83,7 @@ function pasang(data) {
   kategori = data.kategori;
   const k = kategori.find((x) => tab && x.nama === tab.nama) || kategori[0];
   $(".tab").innerHTML = kategori.map((x) => `<button data-n="${aman(x.nama)}" aria-pressed="${x === k}" aria-label="${aman(x.nama)}">
-    <img src="${aman(x.gambar)}" alt=""><span class="panjang">${aman(x.nama)}</span><span class="pendek">${aman(x.pendek || x.nama)}</span></button>`).join("");
+    <img src="${aman(x.gambar)}" alt=""><span>${aman(x.nama)}</span></button>`).join("");
   bukaTab(k, sub);
   tampilKontak(data.kontak);
 }

@@ -8,7 +8,7 @@ const IKON = {
   localsend: "gambar/localsend.webp", vlc: "gambar/vlc.webp", photopea: "gambar/photopea.webp", squoosh: "gambar/squoosh.webp", fast: "gambar/fast.webp",
 };
 const JENIS_TAB = {
-  gadget: { nama: "Rekomendasi gadget", pendek: "Gadget", gambar: IKON.tws, tombol: "Beli di Shopee", shopee: true },
+  gadget: { nama: "Gadget", gambar: IKON.tws, tombol: "Beli di Shopee", shopee: true },
   aplikasi: { nama: "Aplikasi", gambar: IKON.aplikasi, tombol: "Unduh aplikasi" },
   website: { nama: "Website", gambar: IKON.website, tombol: "Buka website" },
 };
@@ -108,7 +108,7 @@ function susun(teks) {
     s.isi.push({ nama, harga: rapikanHarga(ambil("harga")), link: rapikanLink(ambil("link")),
       tier: (ambil("tier") || l.tier || "").replace(/^tier\s*/i, "").toUpperCase(), kondisi: ambil("kondisi") || l.kondisi, label: l.label, pilihan: ambil("pilihan") || l.pilihan,
       spek: t.spek || pecah(ambil("spek")),
-      alasan: t.alasan || ambil("alasan"), catatan: t.catatan || ambil("catatan"), gambar: rapikanFoto(ambil("foto"), namaSub, k.gambar, nama) });
+      alasan: t.alasan || ambil("alasan"), catatan: t.catatan || ambil("catatan"), gambar: rapikanFoto(ambil("foto"), namaSub, k.gambar, nama), ikon: rapikanFoto("", namaSub, k.gambar, nama) });
   }
   if (!kategori.length) throw new Error("Spreadsheet kosong");
   return { kategori, kontak };
