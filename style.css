@@ -108,7 +108,9 @@ footer .sosmed{justify-content:center;margin:0}
   section,footer{margin-top:80px}#katalog{margin-top:20px}
   header{gap:8px}header .btn{min-height:44px;padding:0 18px;font-size:16px}#wa .btn{justify-content:center;width:44px;padding:0}#wa .btn span{display:none}.tema{width:44px;height:44px}
   .depan{margin-top:14px}.intro{font-size:17px}
-  .tab{margin:0 -8px;padding:0 14px}.tab button{gap:7px;padding:0 12px 0 10px;font-size:13px}.tab img{width:20px;height:20px}
+  .tab{margin:0 -8px;padding:0}.tab button:first-child[aria-pressed=true]::before,.tab button:last-child[aria-pressed=true]::after{display:none}
+  .tab:has(button:first-child[aria-pressed=true])+.panel{border-top-left-radius:0}.tab:has(button:last-child[aria-pressed=true])+.panel{border-top-right-radius:0}
+  .tab button{flex:1 1 auto;justify-content:center;gap:8px;padding:0 10px;font-size:15px}.tab img{width:22px;height:22px}
   .panjang{display:none}.pendek{display:inline}
   .panel{margin:0 -8px;padding:20px 16px 28px;border-radius:14px}
   .daftar,.recheck{grid-template-columns:minmax(0,1fr)}
@@ -117,4 +119,4 @@ footer .sosmed{justify-content:center;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){.daftar.kartu{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.isi{padding:12px}.isi h3{font-size:17px}.kartu .aksi{grid-auto-flow:row}}
-@media(max-width:360px){.daftar.kartu{grid-template-columns:minmax(0,1fr)}.kartu .aksi{grid-auto-flow:column}.tab button{gap:4px;padding:0 7px 0 5px;font-size:12px;letter-spacing:0}.tab img{width:16px;height:16px}}
+@media(max-width:360px){.daftar.kartu{grid-template-columns:minmax(0,1fr)}.kartu .aksi{grid-auto-flow:column}.tab button{gap:5px;padding:0 5px;font-size:14px}.tab img{width:18px;height:18px}}
