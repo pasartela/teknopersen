@@ -17,6 +17,7 @@ Balas pemilik dengan Bahasa Indonesia yang sederhana. Pemilik menilai dari hasil
 - `keterangan` gadget: daftar berkoma tanpa titik di akhir jadi poin spek. Kalimat pertama tampil di kartu, sisanya di Detail.
 - `label` dipisah koma: Tier S, Bekas atau Baru, #2 Terlaris, Pilihan Mimin. `sembunyi` menyembunyikan baris.
 - `foto` harus link gambar langsung, link Google Drive yang dibagikan, atau kata ikon. Link halaman web tidak bisa.
+- Foto barang yang dikirim pemilik disimpan di `gambar/` dan didaftarkan di `FOTO` dalam `sheet.js`.
 - Sheet hanya bisa diubah pemilik. Perubahan tampil sekitar 5 menit kemudian.
 - Google menolak permintaan dari `file://`, jadi uji lewat alamat https (misalnya dengan mencegat permintaan di Playwright).
 

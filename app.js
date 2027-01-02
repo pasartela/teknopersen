@@ -78,7 +78,7 @@ function tampil() {
   $(".daftar").innerHTML = isi.map(kartu).join("");
   $(".kosong").hidden = isi.length > 0;
   // Foto yang gagal dimuat diganti ikon.
-  document.querySelectorAll(".daftar .foto img").forEach((i, n) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = isi[n].ikon || tab.gambar; }));
+  document.querySelectorAll(".daftar .foto img").forEach((i, n) => (i.onerror = () => { i.onerror = null; i.src = isi[n].ikon || tab.gambar; if (!Object.values(FOTO).includes(isi[n].ikon)) i.className = "ikon"; }));
 }
 function bukaTab(k, s = "Semua") {
   tab = k;

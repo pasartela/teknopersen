@@ -8,6 +8,8 @@ const IKON = {
   android: "gambar/aplikasi.webp", iphone: "gambar/aplikasi.webp",
   localsend: "gambar/localsend.webp", vlc: "gambar/vlc.webp", photopea: "gambar/photopea.webp", squoosh: "gambar/squoosh.webp", fast: "gambar/fast.webp",
 };
+// Foto barang yang disimpan di situs, dicari dari namanya. Dipakai kalau kolom foto kosong, berisi kata ikon, atau link-nya gagal.
+const FOTO = { "thinkpad t470": "gambar/t470.webp" };
 const JENIS_TAB = {
   gadget: { nama: "Gadget", gambar: IKON.tws, tombol: "Beli di Shopee", shopee: true },
   aplikasi: { nama: "Aplikasi", gambar: IKON.aplikasi, tombol: "Unduh aplikasi" },
@@ -43,7 +45,8 @@ function rapikanNomor(n) {
 }
 const rapikanHarga = (h) => /^\d{4,}$/.test(h) ? `Rp${Number(h).toLocaleString("id-ID")}` : h;
 function rapikanFoto(f, sub, bawaan, nama) {
-  const kata = f.toLowerCase();
+  const kata = f.toLowerCase(), simpanan = nama.toLowerCase().replace(/^lenovo\s+/, "");
+  if ((!f || Object.hasOwn(IKON, kata)) && Object.hasOwn(FOTO, simpanan)) return FOTO[simpanan];
   // Foto kosong atau masih ikon umum: pakai logo kalau kata pertama namanya dikenal, misalnya "VLC untuk iOS".
   const awal = nama.toLowerCase().split(/[\s.]/)[0];
   if (["", "aplikasi", "website"].includes(kata) && Object.hasOwn(IKON, awal)) return IKON[awal];
