@@ -1,6 +1,6 @@
 @font-face{font-family:Outfit;font-weight:100 900;font-display:swap;src:url(outfit.woff2) format("woff2")}
-:root{color-scheme:dark;--acc:#ffe600;--bg:#1c1c1b;--fg:#fff;--soft:#d2d2cf;--mut:#a8a8a4;--s1:#292927;--panel:#434340;--pil:#5a5a56;--pmut:#c6c6c1;--kartu:#1c1c1b;--harga:#ffe600;--uang:#2bff5e;--nyala:0 0 14px #2bff5e99;--s2:#383836;--s3:#484845;--edge:#7e7e79;}
-:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#141414;--soft:#44443f;--mut:#666660;--s1:#f1f1ee;--panel:#dcdcd6;--pil:#f4f4f1;--pmut:#50504b;--kartu:#fff;--harga:#141414;--uang:#00803a;--nyala:0 0 12px #00d05a66;--s2:#e9e9e5;--s3:#dadad4;--edge:#85857e;}
+:root{color-scheme:dark;--acc:#ffe600;--bg:#1c1c1b;--fg:#fff;--soft:#d2d2cf;--mut:#a8a8a4;--s1:#292927;--panel:#434340;--pil:#5a5a56;--pmut:#c6c6c1;--kartu:#1c1c1b;--harga:#ffe600;--uang:#2bff5e;--nyala:0 0 14px #2bff5e99;--sinar-judul:0 0 10px #ffe60080,0 0 30px #ffe60066;--s2:#383836;--s3:#484845;--edge:#7e7e79;}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#141414;--soft:#44443f;--mut:#666660;--s1:#f1f1ee;--panel:#dcdcd6;--pil:#f4f4f1;--pmut:#50504b;--kartu:#fff;--harga:#141414;--uang:#00803a;--nyala:0 0 12px #00d05a66;--sinar-judul:0 0 16px #ffd000cc;--s2:#e9e9e5;--s3:#dadad4;--edge:#85857e;}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;padding:24px max(20px,calc((100vw - 1120px)/2)) 48px;color:var(--fg);font:400 17px/1.5 Outfit,"Segoe UI",sans-serif;background:var(--bg)}
@@ -123,3 +123,4 @@ footer .sosmed{justify-content:center;margin:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){.daftar.kartu{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.isi{padding:12px}.isi h3{font-size:17px}.kartu .harga{font-size:clamp(17px,5.2vw,22px);white-space:nowrap}.kartu .aksi{grid-auto-flow:row}}
 @media(max-width:360px){.saring{gap:6px}.saring button{padding:0;font-size:13px}.daftar.kartu{grid-template-columns:minmax(0,1fr)}.kartu .aksi{grid-auto-flow:column}.tab button{gap:5px;padding:0 5px;font-size:14px}.tab img{width:18px;height:18px}}
+h1{text-shadow:var(--sinar-judul)}

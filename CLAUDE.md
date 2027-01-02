@@ -23,7 +23,7 @@ Balas pemilik dengan Bahasa Indonesia yang sederhana. Pemilik menilai dari hasil
 
 ## Desain
 
-- Latar abu gelap, bukan hitam pekat. Aksen kuning `#FFE600`, huruf Outfit, sudut membulat. Tanpa efek glow, kecuali tulisan harga.
+- Latar abu gelap, bukan hitam pekat. Aksen kuning `#FFE600`, huruf Outfit, sudut membulat. Tanpa efek glow, kecuali tulisan harga dan judul utama.
 - Warna lewat variabel di `:root`. Harus benar di tema gelap dan terang.
 - Bagian atas ringkas dan rata tengah. Judul dan tab memakai huruf biasa, tidak kapital semua.
 - Saringan diatur di `URUTAN` dalam `app.js`: gadget Semua, Laptop, Android, iPhone, TWS, Aksesori. Website sementara hanya Semua. Di HP ukurannya kecil dan sama lebar.
