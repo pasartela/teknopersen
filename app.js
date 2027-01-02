@@ -33,7 +33,7 @@ function tandai(wadah, aktif) {
 }
 let tampilan = [];
 const tautan = (g, kelas = "") => g.link
-  ? `<a class="${kelas}" href="${aman(g.link)}" target="_blank" rel="noopener${tab.shopee ? " sponsored" : ""}" aria-label="${aman(`${tab.tombol}: ${g.nama}`)}">${kelas === "beli" && tab.shopee ? "Shopee" : aman(tab.tombol)}</a>`
+  ? `<a class="${kelas}${tab.shopee ? " shopee" : ""}" href="${aman(g.link)}" target="_blank" rel="noopener${tab.shopee ? " sponsored" : ""}" aria-label="${aman(`${tab.tombol}: ${g.nama}`)}">${tab.shopee ? `<img src="gambar/shopee.webp" alt="">Shopee` : aman(tab.tombol)}</a>`
   : `<span class="nanti">Link menyusul</span>`;
 const daftarSpek = (g) => g.spek?.length ? `<ul class="spek">${g.spek.map((s) => `<li>${aman(s)}</li>`).join("")}</ul>` : "";
 
@@ -67,7 +67,7 @@ function tampil() {
   tampilan = isi;
   $(".daftar").innerHTML = isi.map(kartu).join("");
   // Foto yang gagal dimuat diganti ikon.
-  document.querySelectorAll(".daftar img").forEach((i, n) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = isi[n].ikon || tab.gambar; }));
+  document.querySelectorAll(".daftar .foto img").forEach((i, n) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = isi[n].ikon || tab.gambar; }));
 }
 function bukaTab(k, s = "Semua") {
   tab = k;

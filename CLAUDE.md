@@ -27,7 +27,7 @@ Balas pemilik dengan Bahasa Indonesia yang sederhana. Pemilik menilai dari hasil
 - Bagian atas ringkas dan rata tengah. Judul dan tab memakai huruf biasa, tidak kapital semua.
 - Tab bergaya Chrome: ikon dan nama. Tanpa garis bawah.
 - Kartu ringkas: 4 per baris di laptop, 2 di HP, 1 di layar sangat kecil.
-- Kartu gadget punya tombol Detail dan Shopee. Kartu aplikasi dan website hanya logo, keterangan singkat, dan satu tombol link.
+- Kartu gadget punya tombol Detail dan Shopee (oranye, dengan logo Shopee). Kartu aplikasi dan website hanya logo, keterangan singkat, dan satu tombol link.
 - Tombol Katalog dan WhatsApp di atas sama warna dan tingginya. Di HP, WhatsApp berupa ikon bulat tanpa teks.
 
 ## Keputusan pemilik
