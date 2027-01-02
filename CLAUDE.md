@@ -22,12 +22,12 @@ Balas pemilik dengan Bahasa Indonesia yang sederhana. Pemilik menilai dari hasil
 
 ## Desain
 
-- Latar abu gelap, bukan hitam pekat. Aksen kuning `#FFE600`, huruf Outfit, sudut membulat. Tanpa efek glow.
+- Latar abu gelap, bukan hitam pekat. Aksen kuning `#FFE600`, huruf Outfit, sudut membulat. Tanpa efek glow, kecuali tulisan harga.
 - Warna lewat variabel di `:root`. Harus benar di tema gelap dan terang.
 - Bagian atas ringkas dan rata tengah. Judul dan tab memakai huruf biasa, tidak kapital semua.
 - Saringan diatur di `URUTAN` dalam `app.js`: gadget Semua, Laptop, Android, iPhone, TWS, Aksesori. Website sementara hanya Semua. Di HP ukurannya kecil dan sama lebar.
 - Tab bergaya Chrome: ikon dan nama. Tanpa garis bawah.
-- Nama produk kuning, harga hijau muda, tab dan saringan aktif kuning. Di tema terang: nama hitam dengan stabilo kuning, harga hijau tua, tulisan tab aktif hitam.
+- Nama produk kuning, harga hijau terang menyala dan tebal, tab dan saringan aktif kuning. Di tema terang: nama hitam dengan stabilo kuning, harga hijau tua, tulisan tab aktif hitam.
 - Kartu ringkas: 4 per baris di laptop, 2 di HP, 1 di layar sangat kecil.
 - Kartu gadget punya tombol Detail dan Shopee (oranye, dengan logo Shopee). Kartu aplikasi dan website hanya logo, keterangan singkat, dan satu tombol link.
 - Tombol Katalog dan WhatsApp di atas sama warna dan tingginya. Di HP, WhatsApp berupa ikon bulat tanpa teks.
