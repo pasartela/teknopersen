@@ -5,6 +5,7 @@
 const IKON = {
   laptop: "gambar/laptop.webp", tws: "gambar/tws.webp", ssd: "gambar/simpan.webp", charger: "gambar/charger.webp",
   mouse: "gambar/mouse.webp", aplikasi: "gambar/aplikasi.webp", website: "gambar/website.webp", recheck: "gambar/recheck.png",
+  android: "gambar/aplikasi.webp", iphone: "gambar/aplikasi.webp",
   localsend: "gambar/localsend.webp", vlc: "gambar/vlc.webp", photopea: "gambar/photopea.webp", squoosh: "gambar/squoosh.webp", fast: "gambar/fast.webp",
 };
 const JENIS_TAB = {

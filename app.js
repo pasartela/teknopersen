@@ -60,20 +60,33 @@ $(".daftar").onclick = (e) => {
 };
 jendela.onclick = (e) => { if (e.target === jendela) jendela.close(); };
 
+// Urutan saringan. Gadget selalu menampilkan kelimanya, jenis lain di sheet menyusul di belakang. Website sementara hanya "Semua".
+const URUTAN = { Gadget: ["Laptop", "Android", "iPhone", "TWS", "Aksesori"], Website: null };
+function saringan(k) {
+  const tetap = URUTAN[k.nama];
+  if (tetap === null) return [];
+  const awal = tetap || [];
+  return [...awal, ...k.sub.map((x) => x.nama).filter((n) => !awal.some((a) => sama(a, n)))];
+}
+const sama = (a, b) => a.toLowerCase() === b.toLowerCase();
+
 function tampil() {
   // Aplikasi yang sama di dua sub cukup muncul sekali di "Semua".
-  const isi = tab.sub.filter((s) => sub === "Semua" || s.nama === sub).flatMap((s) => s.isi)
+  const isi = tab.sub.filter((s) => sub === "Semua" || sama(s.nama, sub)).flatMap((s) => s.isi)
     .filter((g, i, semua) => sub !== "Semua" || semua.findIndex((x) => x.nama === g.nama) === i);
   tampilan = isi;
   $(".daftar").innerHTML = isi.map(kartu).join("");
+  $(".kosong").hidden = isi.length > 0;
   // Foto yang gagal dimuat diganti ikon.
   document.querySelectorAll(".daftar .foto img").forEach((i, n) => (i.onerror = () => { i.onerror = null; i.className = "ikon"; i.src = isi[n].ikon || tab.gambar; }));
 }
 function bukaTab(k, s = "Semua") {
   tab = k;
-  sub = k.sub.some((x) => x.nama === s) ? s : "Semua";
+  const daftar = ["Semua", ...saringan(k)];
+  sub = daftar.includes(s) ? s : "Semua";
   tandai(".tab", k.nama);
-  $(".saring").innerHTML = ["Semua", ...k.sub.map((x) => x.nama)].map((n) => tombol(n, sub)).join("");
+  $(".saring").dataset.jumlah = daftar.length;
+  $(".saring").innerHTML = daftar.map((n) => tombol(n, sub)).join("");
   tampil();
 }
 $(".tab").onclick = (e) => { const k = kategori.find((x) => x.nama === e.target.closest("button")?.dataset.n); if (k) bukaTab(k); };

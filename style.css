@@ -55,6 +55,7 @@ span.btn{background:none!important;color:var(--mut);box-shadow:inset 0 0 0 1px v
 .panel{--mut:var(--pmut);--edge:var(--pmut);--s2:var(--pil);--s3:color-mix(in srgb,var(--pil) 82%,var(--fg));padding:28px 32px 36px;border-radius:20px;background:var(--panel)}
 .saring{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:36px}
 .saring button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--pil);color:var(--fg)}
+.kosong{margin:24px 0;color:var(--pmut);text-align:center}
 .saring [aria-pressed=true]{background:var(--fg);color:var(--bg)}
 @media(hover:hover){:is(.tema,.saring button):hover{background:var(--acc);color:#000}}
 .daftar{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px}
@@ -113,10 +114,12 @@ footer .sosmed{justify-content:center;margin:0}
   .tab:has(button:first-child[aria-pressed=true])+.panel{border-top-left-radius:0}.tab:has(button:last-child[aria-pressed=true])+.panel{border-top-right-radius:0}
   .tab button{flex:1 1 auto;justify-content:center;gap:8px;padding:0 10px;font-size:15px}.tab img{width:22px;height:22px}
   .panel{margin:0 -8px;padding:20px 16px 28px;border-radius:14px}
+  .saring{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}.saring button{min-height:36px;padding:0 4px;font-size:14px}
+  .saring[data-jumlah="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}.saring[data-jumlah="1"]{grid-template-columns:minmax(0,112px)}
   .daftar,.recheck{grid-template-columns:minmax(0,1fr)}
   .daftar{gap:36px}.daftar li{gap:16px}.daftar img{width:60px;height:60px}
   .recheck{gap:36px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:600px){.daftar.kartu{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.isi{padding:12px}.isi h3{font-size:17px}.kartu .aksi{grid-auto-flow:row}}
-@media(max-width:360px){.daftar.kartu{grid-template-columns:minmax(0,1fr)}.kartu .aksi{grid-auto-flow:column}.tab button{gap:5px;padding:0 5px;font-size:14px}.tab img{width:18px;height:18px}}
+@media(max-width:360px){.saring{gap:6px}.saring button{padding:0;font-size:13px}.daftar.kartu{grid-template-columns:minmax(0,1fr)}.kartu .aksi{grid-auto-flow:column}.tab button{gap:5px;padding:0 5px;font-size:14px}.tab img{width:18px;height:18px}}
